@@ -1,14 +1,27 @@
 # MONOLITH // 65 — 3D storefront concept
 
+<p align="center">
+  <a href="docs/monolith-65-tour.mp4"><img src="docs/hero.jpg" alt="MONOLITH // 65 hero: a cream and charcoal 65% keyboard with brass accents on a black reflective floor, the MONOLITH wordmark behind it" width="100%"></a>
+  <br>
+  <a href="docs/monolith-65-tour.mp4"><b>Watch the 45-second tour (1080p60, MP4)</b></a>
+</p>
+
 A scroll-choreographed Three.js landing page for a fictional 65 % custom
 mechanical keyboard, written with Claude Opus 5.5.
 
-It is built only from code: there are no model, texture, image, HDR or audio
-files in the project. The board, its 67 keycaps and knurled knob are generated
+It is built only from code: the site loads no model, texture, image, HDR or
+audio files. The board, its 67 keycaps and knurled knob are generated
 geometry; the studio lighting, brushed-metal normals, legends and PCB
 silkscreen are drawn at runtime; every keystroke sound is synthesised with Web
 Audio. The only packaged assets are three open-source variable fonts (Inter,
 Space Grotesk, JetBrains Mono) installed from npm.
+
+`docs/` holds only screenshots and the video of the page; the site never loads them.
+
+| | |
+| --- | --- |
+| ![Exploded view: six layers of the gasket stack with labels](docs/layers.jpg) | ![Live configurator: E-White case with copper accents beside the options panel](docs/configure.jpg) |
+| ![Measured feel: keystrokes send ripples through a particle field under the board](docs/measured.jpg) | ![Reserve: the board flipped to show its brass weight, with the build summary](docs/reserve.jpg) |
 
 > Concept page: the brand, prices, batch numbers and reviews are placeholders,
 > and checkout is simulated (nothing is charged or sent).
@@ -50,6 +63,14 @@ exposes `goTo(i)`, `chapterY(i)`, `scrollTo(y)`, `state()`, `settled()`,
 throttled tabs), `press(code)`,
 `soundTest()`, `audio()`, `bag()` and `build()`. `?quality=high|medium|low`
 forces a quality tier.
+
+## Recording the tour video
+
+`tools/record_video.py` films the page frame by frame. It swaps the page's
+clock, `requestAnimationFrame` and timers for a virtual clock and steps CSS
+animations by hand, so the WebGL scene, Lenis scroll, GSAP reveals and CSS
+transitions advance exactly 1/60 s per screenshot however slow the capture is.
+The script's header has the ffmpeg line used for `docs/monolith-65-tour.mp4`.
 
 ## Rendering notes
 
